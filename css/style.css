@@ -376,7 +376,10 @@ footer a{color:#C8C2B8;}
 .featured-copy p{margin-top:4px;color:var(--muted);font-size:.73rem;}
 .featured-copy>a{flex:none;color:var(--rose-deep);font-size:.73rem;font-weight:700;border-bottom:1px solid rgba(143,74,92,.3);padding-bottom:2px;}
 .all-models-link{text-align:center;margin-top:32px;}
-.all-models-link a, .text-link{
+.all-models-link .btn-primary{display:inline-flex;align-items:center;gap:10px;border-radius:6px;font-weight:700;background:var(--rose-deep);border-color:var(--rose-deep);}
+.all-models-link .btn-primary:hover{background:#793d4d;border-color:#793d4d;color:#fff;}
+.all-models-link .btn-primary:focus-visible{outline:2px solid var(--rose-deep);outline-offset:4px;}
+.text-link{
   display:inline-flex; align-items:center; gap:8px; color:var(--rose-deep); font-size:.86rem; font-weight:700;
   border-bottom:1px solid rgba(143,74,92,.32); padding-bottom:4px;
 }

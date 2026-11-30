@@ -9,6 +9,26 @@ const WHATSAPP_NUMBER = '905010421616';
 
 // Kaynak: Kullanıcının kataloğu. Kumaş metrajı iki adet içindir.
 const PRODUCT_GALLERIES = {
+  "juliet": {
+    "title": "JULIET",
+    "original": "images/catalog/juliet.webp",
+    "views": ["original"]
+  },
+  "mathilda": {
+    "title": "MATHILDA",
+    "original": "images/catalog/mathilda.webp",
+    "views": ["original"]
+  },
+  "vegas": {
+    "title": "VEGAS",
+    "original": "images/catalog/vegas.webp",
+    "views": ["original"]
+  },
+  "snake": {
+    "title": "SNAKE",
+    "original": "images/catalog/snake.webp",
+    "views": ["original"]
+  },
   "verso": {
     "title": "VERSO",
     "original": "images/catalog/verso.webp",
@@ -79,6 +99,28 @@ const PRODUCT_GALLERIES = {
   }
 };
 const PRODUCTS = {
+  "juliet": {
+    "title": "JULIET",
+    "description": "Çubuk sırtlı, ahşap gövdeli ve döşemeli sandalye."
+  },
+  "mathilda": {
+    "title": "MATHILDA",
+    "description": "Ahşap kolçaklı, sırtı ve oturumu döşemeli sandalye."
+  },
+  "vegas": {
+    "title": "VEGAS",
+    "description": "Kavisli döşemeli sırtı ve ahşap kolçakları olan sandalye."
+  },
+  "snake": {
+    "title": "SNAKE",
+    "description": "Kavisli sırtı ve kolçakları olan ahşap gövdeli, döşemeli sandalye.",
+    "seatHeight": 46,
+    "seatBackHeight": 34,
+    "backHeightLabel": "Sırt yüksekliği",
+    "totalHeight": 76,
+    "seatWidth": 46,
+    "seatDepth": 48
+  },
   "verso": {
     "title": "VERSO",
     "description": "Ahşap gövdeli, kolçaklı ve döşemeli sandalye.",
@@ -349,20 +391,20 @@ if (productDetailPage) {
           </div>
         </article>`).join('');
   }
-  if (product.seatBackHeight != null) {
-    document.getElementById('detailFeatures').innerHTML = `
-      <div><b>Gövde</b><span>Ahşap</span></div>
-      <div><b>Oturma yüksekliği</b><span>${product.seatHeight} cm</span></div>
-      <div><b>Sırt yüksekliği (oturma yerinden)</b><span>${product.seatBackHeight} cm</span></div>
-      <div><b>Toplam yükseklik (yerden)</b><span>${product.totalHeight} cm</span></div>
-      <div><b>Oturma genişliği</b><span>${product.seatWidth} cm</span></div>
-      <div><b>Oturma derinliği</b><span>${product.seatDepth} cm</span></div>`;
-  } else {
-    document.getElementById('detailBackHeight').textContent = product.backHeight + ' cm';
-    document.getElementById('detailDepth').textContent = product.depth + ' cm';
-    document.getElementById('detailSeatHeight').textContent = product.seatHeight + ' cm';
-    document.getElementById('detailFabricMeters').textContent = product.fabricMeters + ' m / 2 adet';
+  const dimensions = {
+    detailSeatHeight: product.seatHeight,
+    detailBackHeight: product.seatBackHeight ?? product.backHeight,
+    detailTotalHeight: product.totalHeight,
+    detailSeatWidth: product.seatWidth,
+    detailDepth: product.seatDepth ?? product.depth
+  };
+  for (const [id, value] of Object.entries(dimensions)) {
+    document.getElementById(id).textContent = value == null ? '—' : value + ' cm';
   }
+  document.getElementById('detailBackHeightLabel').textContent = product.backHeightLabel ??
+    (product.seatBackHeight == null ? 'Sırt yüksekliği' : 'Sırt yüksekliği (oturma yerinden)');
+  document.getElementById('detailDepthLabel').textContent = product.seatDepth == null ? 'Derinlik' : 'Oturma derinliği';
+  document.getElementById('detailFabricMeters').textContent = product.fabricMeters == null ? '—' : product.fabricMeters + ' m / 2 adet';
   const contact = document.getElementById('detailWhatsApp');
   contact.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Merhaba, ' + product.title + ' sandalye modeli ve siparişe özel kumaş / ahşap rengi seçenekleri hakkında bilgi almak istiyorum.');
   }
