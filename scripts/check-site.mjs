@@ -61,7 +61,7 @@ function element() {
   };
 }
 function run(search, withForm = false) {
-  const nodes = Object.fromEntries(['productDetailPage', 'detailTitle', 'detailBreadcrumb', 'detailDescription', 'detailMainImage', 'detailFeatures', 'detailBackHeight', 'detailDepth', 'detailSeatHeight', 'detailFabricMeters', 'detailWhatsApp', 'featuredTrack'].map(id => [id, element()]));
+  const nodes = Object.fromEntries(['productDetailPage', 'detailTitle', 'detailBreadcrumb', 'detailDescription', 'detailMainImage', 'detailBackHeightLabel', 'detailBackHeight', 'detailDepthLabel', 'detailDepth', 'detailSeatHeight', 'detailTotalHeight', 'detailSeatWidth', 'detailFabricMeters', 'detailWhatsApp', 'featuredTrack'].map(id => [id, element()]));
   const wrap = element();
   nodes.productDetailPage.querySelector = () => wrap;
   const metas = Object.fromEntries(['description', 'og:title', 'og:description', 'canonical', 'og:url', 'og:image', 'og:image:alt', 'twitter:image', 'twitter:title', 'twitter:description'].map(key => [key, element()]));
@@ -90,7 +90,7 @@ function run(search, withForm = false) {
 const baseline = run('?model=scala');
 const products = vm.runInContext('PRODUCTS', baseline.context);
 const galleries = vm.runInContext('PRODUCT_GALLERIES', baseline.context);
-check(Object.keys(products).length === 10, 'Product count changed');
+check(Object.keys(products).length === 14, 'Product count changed');
 for (const [slug, product] of Object.entries(products)) {
   const result = run('?model=' + slug);
   check(result.nodes.detailTitle.textContent === product.title, `${slug}: title`);
@@ -130,5 +130,5 @@ if (process.argv[2]) {
   check(missing.status === 404, 'Unknown page must return 404');
   console.log(`HTTP preview: ${urls.size} local page/asset URLs passed; unknown page 404.`);
 }
-console.log(`PASS: ${checks} checks. Six pages, CSS order/content, local references, SEO, ten models, invalid models and blocked-popup fallback.`);
+console.log(`PASS: ${checks} checks. Six pages, CSS order/content, local references, SEO, ${Object.keys(products).length} models, invalid models and blocked-popup fallback.`);
 console.log('Not covered: real browser layout, console, external destinations, popup behavior and native validation.');
