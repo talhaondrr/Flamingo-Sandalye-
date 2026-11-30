@@ -9,6 +9,11 @@ const WHATSAPP_NUMBER = '905010421616';
 
 // Kaynak: Kullanıcının kataloğu. Kumaş metrajı iki adet içindir.
 const PRODUCT_GALLERIES = {
+  "verso": {
+    "title": "VERSO",
+    "original": "images/catalog/verso.webp",
+    "views": ["original"]
+  },
   "angel": {
     "title": "Angel",
     "original": "images/catalog/angel.webp",
@@ -74,6 +79,15 @@ const PRODUCT_GALLERIES = {
   }
 };
 const PRODUCTS = {
+  "verso": {
+    "title": "VERSO",
+    "description": "Ahşap gövdeli, kolçaklı ve döşemeli sandalye.",
+    "seatHeight": 42,
+    "seatBackHeight": 40,
+    "totalHeight": 82,
+    "seatWidth": 45,
+    "seatDepth": 40
+  },
   "angel": {
     "title": "Angel",
     "description": "Angel, ahşap gövde ve döşemeli oturumuyla ahşap rengi ve kumaşı seçilebilir sandalye modeli.",
@@ -335,10 +349,20 @@ if (productDetailPage) {
           </div>
         </article>`).join('');
   }
-  document.getElementById('detailBackHeight').textContent = product.backHeight + ' cm';
-  document.getElementById('detailDepth').textContent = product.depth + ' cm';
-  document.getElementById('detailSeatHeight').textContent = product.seatHeight + ' cm';
-  document.getElementById('detailFabricMeters').textContent = product.fabricMeters + ' m / 2 adet';
+  if (product.seatBackHeight != null) {
+    document.getElementById('detailFeatures').innerHTML = `
+      <div><b>Gövde</b><span>Ahşap</span></div>
+      <div><b>Oturma yüksekliği</b><span>${product.seatHeight} cm</span></div>
+      <div><b>Sırt yüksekliği (oturma yerinden)</b><span>${product.seatBackHeight} cm</span></div>
+      <div><b>Toplam yükseklik (yerden)</b><span>${product.totalHeight} cm</span></div>
+      <div><b>Oturma genişliği</b><span>${product.seatWidth} cm</span></div>
+      <div><b>Oturma derinliği</b><span>${product.seatDepth} cm</span></div>`;
+  } else {
+    document.getElementById('detailBackHeight').textContent = product.backHeight + ' cm';
+    document.getElementById('detailDepth').textContent = product.depth + ' cm';
+    document.getElementById('detailSeatHeight').textContent = product.seatHeight + ' cm';
+    document.getElementById('detailFabricMeters').textContent = product.fabricMeters + ' m / 2 adet';
+  }
   const contact = document.getElementById('detailWhatsApp');
   contact.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Merhaba, ' + product.title + ' sandalye modeli ve siparişe özel kumaş / ahşap rengi seçenekleri hakkında bilgi almak istiyorum.');
   }
