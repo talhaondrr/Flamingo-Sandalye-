@@ -62,13 +62,6 @@ const PRODUCT_GALLERIES = {
       "original"
     ]
   },
-  "scala": {
-    "title": "Scala",
-    "original": "images/catalog/scala.webp",
-    "views": [
-      "original"
-    ]
-  },
   "lead": {
     "title": "Lead",
     "original": "images/catalog/lead.webp",
@@ -101,7 +94,9 @@ const PRODUCT_GALLERIES = {
 const PRODUCTS = {
   "juliet": {
     "title": "JULIET",
-    "description": "Çubuk sırtlı, ahşap gövdeli ve döşemeli sandalye."
+    "description": "Çubuk sırtlı, ahşap gövdeli ve döşemeli sandalye.",
+    "seatHeight": 45,
+    "backHeight": 85
   },
   "mathilda": {
     "title": "MATHILDA",
@@ -161,14 +156,6 @@ const PRODUCTS = {
     "depth": 48,
     "seatHeight": 48,
     "fabricMeters": "3,40"
-  },
-  "scala": {
-    "title": "Scala",
-    "description": "Kavisli sırt yapısı ve yumuşak döşemesiyle modern yaşam alanlarına uyum sağlayan, zarif hatlı ahşap sandalye.",
-    "backHeight": 85,
-    "depth": 48,
-    "seatHeight": 48,
-    "fabricMeters": "2,50"
   },
   "lead": {
     "title": "Lead",
@@ -415,15 +402,13 @@ if (productDetailPage) {
 // ==========================================
 document.addEventListener("DOMContentLoaded", function () {
   const navLinks = document.querySelectorAll(".nav-links a");
+  const pageName = path => path.replace(/\/+$/, "").split("/").pop().replace(/\.html$/, "") || "index";
 
   function updateActiveMenu() {
-    let currentPath = window.location.pathname.split("/").pop();
-    if (!currentPath || currentPath === "") {
-      currentPath = "index.html";
-    }
+    let currentPage = pageName(window.location.pathname);
     // Ürün detay sayfasında menüde "Ürünler" bağlantısını aktif tut.
-    if (currentPath === "urun-detay.html") {
-      currentPath = "urunler.html";
+    if (currentPage === "urun-detay") {
+      currentPage = "urunler";
     }
     
     const currentHash = window.location.hash;
@@ -432,7 +417,7 @@ document.addEventListener("DOMContentLoaded", function () {
     navLinks.forEach((link) => link.removeAttribute("aria-current"));
 
     // Ana sayfada hash yoksa Ana Sayfa bağlantısını aktif tut.
-    if (currentPath === "index.html" && !currentHash) {
+    if (currentPage === "index" && !currentHash) {
       const homeLink = Array.from(navLinks).find(link => link.getAttribute("href") === "#anasayfa");
       if (homeLink) {
         homeLink.setAttribute("aria-current", "page");
@@ -441,7 +426,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Ana sayfadaki bölüm bağlantılarında aktif menüyü hash üzerinden belirle.
-    if (currentPath === "index.html" && currentHash) {
+    if (currentPage === "index" && currentHash) {
       const sectionLink = Array.from(navLinks).find(link => {
         const href = link.getAttribute("href") || "";
         return href === currentHash || href.endsWith(currentHash);
@@ -456,7 +441,7 @@ document.addEventListener("DOMContentLoaded", function () {
     navLinks.forEach((link) => {
       const href = link.getAttribute("href");
       
-      if (href && !href.includes("#") && href.includes(currentPath)) {
+      if (href && !href.includes("#") && pageName(href) === currentPage) {
         link.setAttribute("aria-current", "page");
       }
     });
@@ -501,9 +486,17 @@ document.addEventListener("DOMContentLoaded", function () {
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault(); // Sayfanın yenilenmesini engeller
 
-      const name = contactForm.querySelector('#name')?.value.trim() || '';
-      const subject = contactForm.querySelector('#subject')?.value || '';
-      const message = contactForm.querySelector('#message')?.value.trim() || '';
+      const nameField = contactForm.querySelector('#name');
+      const messageField = contactForm.querySelector('#message');
+      const name = nameField.value.trim();
+      const subject = contactForm.querySelector('#subject').value;
+      const message = messageField.value.trim();
+      if (!name || !message) {
+        if (!name) nameField.value = '';
+        if (!message) messageField.value = '';
+        contactForm.reportValidity();
+        return;
+      }
       const url = openWhatsApp(`Merhaba, ben ${name}.\nTalep konusu: ${subject}\n\n${message}`);
 
       // noopener can return null even when a new tab opens successfully.
@@ -529,17 +522,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const button = document.getElementById('productionVideoButton');
   if (!video || !button) return;
 
-  const icon = button.querySelector('.video-btn-icon');
   const text = button.querySelector('.video-btn-text');
   let videoAvailable = true;
 
   function syncButton() {
     if (!videoAvailable) {
-      icon.textContent = '↓';
+      button.dataset.videoState = 'unavailable';
+      button.setAttribute('aria-label', 'Üretim aşamalarını gör');
       text.textContent = 'Üretim Aşamalarını Gör';
       return;
     }
-    icon.textContent = video.paused ? '▶' : 'Ⅱ';
+    button.dataset.videoState = video.paused ? 'paused' : 'playing';
+    button.setAttribute('aria-label', video.paused ? 'Üretim videosunu oynat' : 'Üretim videosunu duraklat');
     text.textContent = video.paused ? 'Üretim Sürecimizi İzle' : 'Videoyu Duraklat';
   }
 
@@ -549,7 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
     videoAvailable = false;
     video.style.display = 'none';
     syncButton();
-  }, { once:true });
+  }, { capture:true, once:true });
 
   button.addEventListener('click', async () => {
     if (!videoAvailable) {

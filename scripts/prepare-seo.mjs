@@ -9,7 +9,7 @@ const source = readFileSync(resolve(root, 'js/script.js'), 'utf8');
 const products = JSON.parse(source.match(/const PRODUCTS = (\{[\s\S]*?\n\});/)[1]);
 const copy = {
   index: ['Ahşap Sandalye Modelleri | Flamingo Sandalye İnegöl', 'Flamingo Sandalye ahşap sandalye modellerini keşfedin. Kafe, restoran ve otel projeleri için ahşap rengi, kumaş seçenekleri ve projeye özel teklif alın.'],
-  urunler: ['Ahşap Sandalye Modelleri ve Ölçüleri | Flamingo', 'Angel, Tesla, Beny, Nova Plus, Scala, Lead, Nova, Icon ve Arte ahşap sandalye modellerini inceleyin. Ölçüler ve kumaş seçenekleri için model detaylarına ulaşın.'],
+  urunler: ['Ahşap Sandalye Modelleri ve Ölçüleri | Flamingo', 'Angel, Tesla, Beny, Nova Plus, Lead, Nova, Icon ve Arte ahşap sandalye modellerini inceleyin. Ölçüler ve kumaş seçenekleri için model detaylarına ulaşın.'],
   katalog: ['Sandalye Kataloğu | Flamingo Sandalye', 'Flamingo Sandalye PDF kataloğunu inceleyin veya indirin. Ahşap sandalye modellerini karşılaştırın, projenize uygun model için bizimle iletişime geçin.'],
   hakkimizda: ['Hakkımızda | Flamingo Sandalye İnegöl', 'Flamingo Sandalye’nin tasarım, malzeme ve üretim yaklaşımını tanıyın. İnegöl’den yaşam alanlarına uzanan ahşap sandalye modellerimizi keşfedin.'],
   iletisim: ['İletişim ve Proje Teklifi | Flamingo Sandalye', 'Flamingo Sandalye İnegöl showroom adresi, telefon ve WhatsApp bilgileri. Model, adet, ahşap rengi ve kumaş tercihinizi paylaşarak projeniz için teklif alın.']
@@ -27,7 +27,7 @@ for (const page of pages) {
   const url = origin + (page === 'index' ? '/' : '/' + page + '.html');
   const title = html.match(/<title>(.*?)<\/title>/s)[1];
   const description = html.match(/name="description" content="([^"]*)"/)[1];
-  const image = origin + '/images/catalog/scala.webp';
+  const image = origin + '/images/catalog/angel.webp';
   const schema = {
     '@context': 'https://schema.org', '@type': 'FurnitureStore',
     name: 'Flamingo Sandalye', url: origin + '/', image,
@@ -36,10 +36,11 @@ for (const page of pages) {
     sameAs: ['https://www.instagram.com/flamingosandalye/']
   };
   const tags = [
+    '<link rel="icon" type="image/png" href="/images/flamingo-transparent.png"/>',
     `<link rel="canonical" href="${url}"/>`,
     `<meta property="og:url" content="${url}"/>`,
     `<meta property="og:image" content="${image}"/>`,
-    '<meta property="og:image:alt" content="Flamingo Sandalye Scala ahşap sandalye modeli"/>',
+    '<meta property="og:image:alt" content="Flamingo Sandalye Angel ahşap sandalye modeli"/>',
     '<meta name="twitter:card" content="summary_large_image"/>',
     `<meta name="twitter:title" content="${escape(title)}"/>`,
     `<meta name="twitter:description" content="${description}"/>`,

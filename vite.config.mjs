@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import { cpSync, mkdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 
 const pages = ['index', 'urunler', 'urun-detay', 'katalog', 'hakkimizda', 'iletisim'];
 
@@ -35,7 +35,10 @@ export default defineConfig({
       // Keep the existing CSS cascade and runtime image/PDF URLs unchanged.
       // Publish an explicit allowlist, never the repository root or backups.
       for (const directory of ['css', 'images/catalog']) {
-        cpSync(resolve(import.meta.dirname, directory), resolve(import.meta.dirname, 'dist', directory), { recursive: true });
+        cpSync(resolve(import.meta.dirname, directory), resolve(import.meta.dirname, 'dist', directory), {
+          recursive: true,
+          filter: source => !['scala.webp', 'tum-modeller-hilal.webp'].includes(basename(source)),
+        });
       }
       for (const file of ['images/flamingo-transparent.png', 'images/uretim-poster.webp', 'media/flamingo-katalog.pdf', 'js/featured-carousel.js', 'js/script.js', 'js/detail-photo.js']) {
         const destination = resolve(import.meta.dirname, 'dist', file);

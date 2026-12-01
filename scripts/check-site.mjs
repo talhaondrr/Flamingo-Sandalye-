@@ -72,7 +72,7 @@ function run(search, withForm = false) {
     delete nodes.productDetailPage;
     nodes.contactForm = element();
     nodes.formNote = element();
-    nodes.contactForm.querySelector = selector => ({ value: { '#name': '<Test & isim>', '#subject': 'Ürün Bilgisi', '#message': 'Nova Plus & Scala?' }[selector] });
+    nodes.contactForm.querySelector = selector => ({ value: { '#name': '<Test & isim>', '#subject': 'Ürün Bilgisi', '#message': 'Nova Plus & Angel?' }[selector] });
   }
   const document = {
     head, title: '', querySelectorAll: () => [],
@@ -87,10 +87,10 @@ function run(search, withForm = false) {
   callbacks.forEach(callback => callback());
   return { nodes, metas, head, document, opened, wrap, context };
 }
-const baseline = run('?model=scala');
+const baseline = run('?model=angel');
 const products = vm.runInContext('PRODUCTS', baseline.context);
 const galleries = vm.runInContext('PRODUCT_GALLERIES', baseline.context);
-check(Object.keys(products).length === 14, 'Product count changed');
+check(Object.keys(products).length === 13, 'Product count changed');
 for (const [slug, product] of Object.entries(products)) {
   const result = run('?model=' + slug);
   check(result.nodes.detailTitle.textContent === product.title, `${slug}: title`);
@@ -100,12 +100,12 @@ for (const [slug, product] of Object.entries(products)) {
   inspectReference(galleries[slug].original, resolve(dist, 'urun-detay.html'));
   urls.add('/urun-detay.html?model=' + slug);
 }
-for (const search of ['', '?model=', '?model=missing', '?model=__proto__', '?model=constructor', '?model=%3Cscript%3E']) {
+for (const search of ['', '?model=', '?model=missing', '?model=scala', '?model=__proto__', '?model=constructor', '?model=%3Cscript%3E']) {
   const result = run(search);
   check(result.document.title.includes('Model bulunamadı'), `${search}: invalid model title`);
   check(result.wrap.innerHTML.includes('href="urunler.html"'), `${search}: return link`);
   check(result.head.children.some(node => node.content === 'noindex, follow'), `${search}: noindex`);
-  check(result.nodes.detailTitle.textContent === '', `${search}: no Scala fallback`);
+  check(result.nodes.detailTitle.textContent === '', `${search}: no product fallback`);
 }
 for (const file of pages.map(page => resolve(dist, page + '.html'))) {
   for (const match of read(file).matchAll(/urun-detay\.html\?model=([^"&]+)/g)) check(Object.hasOwn(products, match[1]), `Unknown product link: ${match[1]}`);
