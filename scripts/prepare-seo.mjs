@@ -8,7 +8,7 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const source = readFileSync(resolve(root, 'js/script.js'), 'utf8');
 const products = JSON.parse(source.match(/const PRODUCTS = (\{[\s\S]*?\n\});/)[1]);
 const copy = {
-  index: ['İnegöl Sandalye Üreticisi | Flamingo Sandalye', 'Flamingo Sandalye, İnegöl’de ahşap sandalye üretir. Modellerimizi inceleyin, ahşap rengini ve döşeme kumaşını seçin.'],
+  index: ['Ahşap Sandalye Modelleri | Flamingo Sandalye İnegöl', 'Flamingo Sandalye ahşap sandalye modellerini keşfedin. Kafe, restoran ve otel projeleri için ahşap rengi, kumaş seçenekleri ve projeye özel teklif alın.'],
   urunler: ['Ahşap Sandalye Modelleri ve Ölçüleri | Flamingo', 'Angel, Tesla, Beny, Nova Plus, Lead, Nova, Icon ve Arte ahşap sandalye modellerini inceleyin. Ölçüler ve kumaş seçenekleri için model detaylarına ulaşın.'],
   katalog: ['Sandalye Kataloğu | Flamingo Sandalye', 'Flamingo Sandalye PDF kataloğunu inceleyin veya indirin. Ahşap sandalye modellerini karşılaştırın, projenize uygun model için bizimle iletişime geçin.'],
   hakkimizda: ['Hakkımızda | Flamingo Sandalye İnegöl', 'Flamingo Sandalye’nin tasarım, malzeme ve üretim yaklaşımını tanıyın. İnegöl’den yaşam alanlarına uzanan ahşap sandalye modellerimizi keşfedin.'],
