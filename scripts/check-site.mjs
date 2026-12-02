@@ -94,9 +94,17 @@ check(Object.keys(products).length === 13, 'Product count changed');
 for (const [slug, product] of Object.entries(products)) {
   const result = run('?model=' + slug);
   check(result.nodes.detailTitle.textContent === product.title, `${slug}: title`);
-  check(result.nodes.detailMainImage.src === galleries[slug].original, `${slug}: image mapping`);
+  check(result.nodes.detailMainImage.src === `images/cards/${slug}.webp`, `${slug}: image mapping`);
   check(result.metas.description.content === product.description, `${slug}: SEO description`);
   check(result.nodes.detailWhatsApp.href.startsWith('https://wa.me/905010421616?text='), `${slug}: WhatsApp`);
+  const otherCards = [...result.nodes.featuredTrack.innerHTML.matchAll(/<a class="featured-image" href="urun-detay\.html\?model=([^"]+)"><img src="([^"]+)"/g)];
+  const otherSlugs = otherCards.map(([, modelSlug]) => modelSlug);
+  check(otherCards.length === 12 && new Set(otherSlugs).size === 12 && !otherSlugs.includes(slug), `${slug}: other model links`);
+  for (const [, modelSlug, imageSrc] of otherCards) {
+    check(imageSrc === `images/cards/${modelSlug}.webp`, `${slug}: other model image ${modelSlug}`);
+    inspectReference(imageSrc, resolve(dist, 'urun-detay.html'));
+  }
+  inspectReference(result.nodes.detailMainImage.src, resolve(dist, 'urun-detay.html'));
   inspectReference(galleries[slug].original, resolve(dist, 'urun-detay.html'));
   urls.add('/urun-detay.html?model=' + slug);
 }

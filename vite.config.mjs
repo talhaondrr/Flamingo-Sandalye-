@@ -34,7 +34,7 @@ export default defineConfig({
     closeBundle() {
       // Keep the existing CSS cascade and runtime image/PDF URLs unchanged.
       // Publish an explicit allowlist, never the repository root or backups.
-      for (const directory of ['css', 'images/catalog']) {
+      for (const directory of ['css', 'images/catalog', 'images/showroom', 'images/cards']) {
         cpSync(resolve(import.meta.dirname, directory), resolve(import.meta.dirname, 'dist', directory), {
           recursive: true,
           filter: source => !['scala.webp', 'tum-modeller-hilal.webp'].includes(basename(source)),

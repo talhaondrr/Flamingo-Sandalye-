@@ -8,6 +8,7 @@
     <link href="css/style.css" rel="stylesheet"/>
     <link href="css/contact-page.css?v=2" rel="stylesheet"/>
 <link href="css/navigation.css?v=2" rel="stylesheet"/>
+<link href="css/showroom.css?v=19" rel="stylesheet"/>
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="tr_TR"/>
   <meta property="og:site_name" content="Flamingo Sandalye"/>
@@ -26,11 +27,11 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FurnitureStore","name":"Flamingo Sandalye","url":"https://flamingosandalye.com/","image":"https://flamingosandalye.com/images/catalog/angel.webp","telephone":"+90 501 042 16 16","address":{"@type":"PostalAddress","streetAddress":"Akhisar, 275. Sokak No: 2","addressLocality":"İnegöl","addressRegion":"Bursa","postalCode":"16400","addressCountry":"TR"},"sameAs":["https://www.instagram.com/flamingosandalye/"]}</script>
 <!-- seo:end -->
 </head>
-<body class="contact-page">
-    <nav class="nav">
+<body class="contact-page showroom-theme showroom-interior">
+    <nav class="nav showroom-nav" aria-label="Ana menü">
         <div class="wrap">
             <a class="brand" href="index.html">
-                <img alt="Flamingo Mobilya logosu" class="brand-logo" src="images/image-1.png"/><span class="brand-wordmark"><strong>Flamingo</strong><span>SANDALYE &amp; MOBILYA</span></span>
+                <img class="showroom-logo" src="images/showroom/flamingo-white.png" alt="Flamingo Sandalye" width="389" height="116"/>
             </a>
             <div class="nav-links" id="navLinks">
                 <a href="index.html">Ana Sayfa</a>
@@ -51,7 +52,8 @@
             <header class="contact-page-heading">
                 <h1>Birlikte doğru modeli bulalım.</h1>
                 <p>Model, ahşap rengi, kumaş, güncel fiyat ve proje teklifi için WhatsApp üzerinden bize yazın.</p>
-            </header>
+              <div class="contact-shortcuts"><a href="#contactForm">Teklif formuna git</a><a href="#showroom-map">Haritayı göster</a></div>
+        </header>
             <div class="contact-page-layout">
             <section class="contact-information" aria-labelledby="contactInfoTitle">
                 <div class="contact-panel-heading">
@@ -95,7 +97,7 @@
                 <p class="form-note" id="formNote" role="status"></p>
             </form>
             </div>
-      <div class="contact-map-wrap">
+      <div class="contact-map-wrap" id="showroom-map">
         <div class="contact-map">
           <iframe
             title="Flamingo Sandalye konumu"
@@ -117,12 +119,13 @@
         </div>
     </main>
 
-    <footer>
-        <div class="wrap">
-            <span>© 2026 Flamingo Sandalye. Tüm hakları saklıdır.</span>
-            <span><a href="#">Yukarı çık</a></span>
-        </div>
-    </footer>
+    <footer class="home-footer">
+  <div class="wrap">
+    <a class="footer-brand" href="index.html"><img class="showroom-logo" src="images/showroom/flamingo-white.png" alt="Flamingo Sandalye" width="389" height="116"/></a>
+    <span>© 2026 Flamingo Sandalye. Tüm hakları saklıdır.</span>
+    <div class="footer-links"><a href="index.html">Ana Sayfa</a><a href="urunler.html">Modeller</a><a href="katalog.html">Katalog</a><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></div>
+  </div>
+</footer>
 <script defer src="js/script.js?v=3"></script>
 
 </body>

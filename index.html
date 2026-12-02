@@ -14,10 +14,10 @@
 
 
   <link href="css/style.css?v=9" rel="stylesheet"/>
-  <link href="css/home-hero.css?v=2" rel="stylesheet"/>
 
 <link href="css/navigation.css?v=2" rel="stylesheet"/>
-<link href="css/featured-carousel.css?v=1" rel="stylesheet"/>
+  <link href="css/featured-carousel.css?v=1" rel="stylesheet"/>
+  <link href="css/showroom.css?v=29" rel="stylesheet"/>
   <meta property="og:type" content="website"/>
   <meta property="og:locale" content="tr_TR"/>
   <meta property="og:site_name" content="Flamingo Sandalye"/>
@@ -37,15 +37,15 @@
 <!-- seo:end -->
 </head>
 
-<body class="home-page">
+<body class="home-page showroom-theme">
 
-<nav class="nav home-nav">
+<nav class="nav showroom-nav" aria-label="Ana menü">
 
   <div class="wrap">
 
     <a class="brand" href="#anasayfa" aria-label="Flamingo Sandalye ana sayfa">
 
-      <img alt="Flamingo Mobilya logosu" class="brand-logo" src="images/image-1.png"/><span class="brand-wordmark"><strong>Flamingo</strong><span>SANDALYE &amp; MOBILYA</span></span>
+      <img alt="Flamingo Sandalye" class="showroom-logo" src="images/showroom/flamingo-white.png" width="389" height="116"/>
 
     </a>
 
@@ -73,140 +73,78 @@
 
 <main>
 
-  <section class="hero home-hero production-hero" id="anasayfa">
-
-    <div class="production-media" aria-hidden="true">
-
-      <video id="productionVideo" muted loop playsinline preload="none" poster="images/uretim-poster.webp">
-
-        <source src="media/flamingo-sandalye-web.mp4" type="video/mp4"/>
-
-      </video>
-
-      <div class="production-media-shade"></div>
-
-    </div>
-
-    <div class="wrap production-hero-wrap">
-
-      <div class="production-copy">
-
-        <span class="eyebrow">Tasarımda doğallık, üretimde ustalık</span>
-
-        <h1>Flamingo <span>Sandalye</span></h1>
-
-        <h2>Üretimden teslime,<br/>her adım özenle.</h2>
-
-        <p>Ahşap seçimiyle başlayan yolculuğu; şekillendirme, cila, döşeme ve kalite kontrol aşamalarından geçirerek mekânınıza hazır hale getiriyoruz.</p>
-
-        <div class="hero-actions">
-
-          <a class="btn-primary production-primary" href="#modeller">Modelleri İncele <span aria-hidden="true">→</span></a>
-
-          <button class="production-video-btn" id="productionVideoButton" type="button" aria-label="Üretim videosunu oynat veya duraklat">
-
-            <span class="video-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="video-icon-play" d="m9 5 10 7-10 7V5Z"/><path class="video-icon-pause" d="M8 5v14M16 5v14"/><path class="video-icon-fallback" d="M12 4v16m-6-6 6 6 6-6"/></svg></span>
-
-            <span class="video-btn-text">Üretim Sürecimizi İzle</span>
-
-          </button>
-
+  <div class="showroom">
+    <section class="showroom-story" id="anasayfa" aria-labelledby="showroom-title">
+      <div class="showroom-stage">
+        <div class="showroom-images">
+          <img class="showroom-wide" src="images/showroom/verso-showroom-hero.webp" alt="VERSO sandalye, sıcak ışıklı ceviz kemer içinde" width="1672" height="869" fetchpriority="high"/>
         </div>
+        <div class="wrap showroom-layout">
+          <div class="showroom-intro">
 
-        <div class="production-note">
-
-          <span>Masif ahşap gövde</span>
-
-          <span>Seçilebilir kumaş</span>
-
-          <span>Özel üretim</span>
-
+            <h1 id="showroom-title">Flamingo<br/>Sandalye</h1>
+            <p>Üretimden teslime, her adım özenle.</p>
+            <a class="btn-primary showroom-primary" href="#modeller">Modelleri İncele <span aria-hidden="true">→</span></a>
+          </div>
         </div>
-
       </div>
-
-    </div>
-
-  </section>
-
-  <section class="production-process" aria-label="Üretimden teslime üretim süreci">
-
-    <div class="wrap">
-
-      <div class="production-process-heading"><span>USTALIKLA, ADIM ADIM</span><p>Doğal ahşaptan mekânınıza.</p></div>
-
-      <ol class="production-steps">
-
-        <li><span class="step-icon">01</span><span>Ahşap Seçimi</span></li>
-
-        <li><span class="step-icon">02</span><span>Kesim &amp; Şekillendirme</span></li>
-
-        <li><span class="step-icon">03</span><span>Zımpara &amp; Cila</span></li>
-
-        <li><span class="step-icon">04</span><span>Kumaş Seçimi</span></li>
-
-        <li><span class="step-icon">05</span><span>Döşeme</span></li>
-
-        <li><span class="step-icon">06</span><span>Kalite Kontrol</span></li>
-
-        <li><span class="step-icon">07</span><span>Paketleme</span></li>
-
-        <li><span class="step-icon">08</span><span>Teslimat</span></li>
-
-      </ol>
-
-    </div>
-
-  </section>
+    </section>
 
   <section class="featured-models" id="modeller">
 
     <div class="wrap">
 
       <div class="home-section-head">
-        <h2 id="featuredModelsHeading">Yeni Modellerimiz</h2>
+        <h2 id="featuredModelsHeading">Öne Çıkan Modeller</h2>
+        <p>Doğal malzemeler, zamansız tasarımlar.</p>
       </div>
       <div class="featured-carousel" aria-labelledby="featuredModelsHeading">
+        <div class="showroom-lamps" aria-hidden="true">
+          <span class="showroom-pendant"></span>
+          <span class="showroom-pendant"></span>
+          <span class="showroom-pendant"></span>
+        </div>
+
         <button class="featured-arrow featured-prev" type="button" aria-label="Önceki modeli göster" aria-controls="featuredTrack" disabled><span aria-hidden="true">&#8592;</span></button>
         <div class="featured-grid" id="featuredTrack" tabindex="0">
           <article class="featured-card">
-            <a class="featured-image" href="urun-detay.html?model=verso"><img src="images/catalog/verso.webp" alt="VERSO sandalye" loading="lazy" width="1190" height="1190"/></a>
+            <button class="featured-image" type="button" data-gallery="verso" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/verso.webp" alt="VERSO sandalye" loading="lazy" width="1190" height="1190"/></button>
             <div class="featured-copy">
               <div><h3>VERSO</h3><p>Ahşap gövde · Döşemeli</p></div>
               <a href="urun-detay.html?model=verso">Detayları İncele <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="featured-card">
-            <a class="featured-image" href="urun-detay.html?model=snake"><img src="images/catalog/snake.webp" alt="SNAKE sandalye" loading="lazy" width="1190" height="1190"/></a>
+            <button class="featured-image" type="button" data-gallery="snake" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/snake.webp" alt="SNAKE sandalye" loading="lazy" width="1190" height="1190"/></button>
             <div class="featured-copy">
               <div><h3>SNAKE</h3><p>Ahşap gövde · Döşemeli</p></div>
               <a href="urun-detay.html?model=snake">Detayları İncele <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="featured-card">
-            <a class="featured-image" href="urun-detay.html?model=juliet"><img src="images/catalog/juliet.webp" alt="JULIET sandalye" loading="lazy" width="1190" height="1190"/></a>
+            <button class="featured-image" type="button" data-gallery="juliet" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/juliet.webp" alt="JULIET sandalye" loading="lazy" width="1190" height="1190"/></button>
             <div class="featured-copy">
               <div><h3>JULIET</h3><p>Ahşap gövde · Döşemeli</p></div>
               <a href="urun-detay.html?model=juliet">Detayları İncele <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="featured-card">
-            <a class="featured-image" href="urun-detay.html?model=mathilda"><img src="images/catalog/mathilda.webp" alt="MATHILDA sandalye" loading="lazy" width="1190" height="1190"/></a>
+            <button class="featured-image" type="button" data-gallery="mathilda" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/mathilda.webp" alt="MATHILDA sandalye" loading="lazy" width="1190" height="1190"/></button>
             <div class="featured-copy">
               <div><h3>MATHILDA</h3><p>Ahşap gövde · Döşemeli</p></div>
               <a href="urun-detay.html?model=mathilda">Detayları İncele <span aria-hidden="true">→</span></a>
             </div>
           </article>
           <article class="featured-card">
-            <a class="featured-image" href="urun-detay.html?model=vegas"><img src="images/catalog/vegas.webp" alt="VEGAS sandalye" loading="lazy" width="1190" height="1190"/></a>
+            <button class="featured-image" type="button" data-gallery="vegas" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/vegas.webp" alt="VEGAS sandalye" loading="lazy" width="1190" height="1190"/></button>
             <div class="featured-copy">
               <div><h3>VEGAS</h3><p>Ahşap gövde · Döşemeli</p></div>
               <a href="urun-detay.html?model=vegas">Detayları İncele <span aria-hidden="true">→</span></a>
             </div>
           </article>
-        <article class="featured-card">
+          <article class="featured-card">
 
-          <a class="featured-image" href="urun-detay.html?model=nova"><img src="images/catalog/nova.webp" alt="Nova sandalye" loading="lazy"/></a>
+          <button class="featured-image" type="button" data-gallery="nova" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/nova.webp" alt="Nova sandalye" loading="lazy"/></button>
 
           <div class="featured-copy">
 
@@ -217,10 +155,9 @@
           </div>
 
         </article>
+          <article class="featured-card">
 
-        <article class="featured-card">
-
-          <a class="featured-image" href="urun-detay.html?model=nova-plus"><img src="images/catalog/nova-plus.webp" alt="Nova Plus sandalye" loading="lazy"/></a>
+          <button class="featured-image" type="button" data-gallery="nova-plus" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/nova-plus.webp" alt="Nova Plus sandalye" loading="lazy"/></button>
 
           <div class="featured-copy">
 
@@ -231,10 +168,9 @@
           </div>
 
         </article>
+          <article class="featured-card">
 
-        <article class="featured-card">
-
-          <a class="featured-image" href="urun-detay.html?model=angel"><img src="images/catalog/angel.webp" alt="Angel sandalye" loading="lazy"/></a>
+          <button class="featured-image" type="button" data-gallery="angel" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/angel.webp" alt="Angel sandalye" loading="lazy"/></button>
 
           <div class="featured-copy">
 
@@ -245,14 +181,12 @@
           </div>
 
         </article>
-
-<article class="featured-card"><a class="featured-image" href="urun-detay.html?model=tesla"><img src="images/catalog/tesla.webp" alt="Tesla sandalye" loading="lazy"/></a><div class="featured-copy"><div><h3>Tesla</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=tesla">Detayları İncele <span>→</span></a></div></article>
-<article class="featured-card"><a class="featured-image" href="urun-detay.html?model=beny"><img src="images/catalog/beny.webp" alt="Beny sandalye" loading="lazy"/></a><div class="featured-copy"><div><h3>Beny</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=beny">Detayları İncele <span>→</span></a></div></article>
-<article class="featured-card"><a class="featured-image" href="urun-detay.html?model=lead"><img src="images/catalog/lead.webp" alt="Lead sandalye" loading="lazy"/></a><div class="featured-copy"><div><h3>Lead</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=lead">Detayları İncele <span>→</span></a></div></article>
-<article class="featured-card"><a class="featured-image" href="urun-detay.html?model=icon"><img src="images/catalog/icon.webp" alt="Icon sandalye" loading="lazy"/></a><div class="featured-copy"><div><h3>Icon</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=icon">Detayları İncele <span>→</span></a></div></article>
-<article class="featured-card"><a class="featured-image" href="urun-detay.html?model=arte"><img src="images/catalog/arte.webp" alt="Arte sandalye" loading="lazy"/></a><div class="featured-copy"><div><h3>Arte</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=arte">Detayları İncele <span>→</span></a></div></article>
-      </div>
-
+          <article class="featured-card"><button class="featured-image" type="button" data-gallery="tesla" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/tesla.webp" alt="Tesla sandalye" loading="lazy"/></button><div class="featured-copy"><div><h3>Tesla</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=tesla">Detayları İncele <span>→</span></a></div></article>
+          <article class="featured-card"><button class="featured-image" type="button" data-gallery="beny" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/beny.webp" alt="Beny sandalye" loading="lazy"/></button><div class="featured-copy"><div><h3>Beny</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=beny">Detayları İncele <span>→</span></a></div></article>
+          <article class="featured-card"><button class="featured-image" type="button" data-gallery="lead" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/lead.webp" alt="Lead sandalye" loading="lazy"/></button><div class="featured-copy"><div><h3>Lead</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=lead">Detayları İncele <span>→</span></a></div></article>
+          <article class="featured-card"><button class="featured-image" type="button" data-gallery="icon" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/icon.webp" alt="Icon sandalye" loading="lazy"/></button><div class="featured-copy"><div><h3>Icon</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=icon">Detayları İncele <span>→</span></a></div></article>
+          <article class="featured-card"><button class="featured-image" type="button" data-gallery="arte" aria-haspopup="dialog" aria-controls="galleryModal"><img src="images/showroom/models/arte.webp" alt="Arte sandalye" loading="lazy"/></button><div class="featured-copy"><div><h3>Arte</h3><p>Ahşap gövde · Döşemeli</p></div><a href="urun-detay.html?model=arte">Detayları İncele <span>→</span></a></div></article>
+        </div>
         <button class="featured-arrow featured-next" type="button" aria-label="Sonraki modeli göster" aria-controls="featuredTrack"><span aria-hidden="true">&#8594;</span></button>
       </div>
 
@@ -324,6 +258,8 @@
 
   </section>
 
+  </div>
+
   <section class="home-about" id="hakkimizda">
 
     <div class="wrap">
@@ -350,7 +286,7 @@
 
       </div>
 
-      <div class="about-home-image"><img src="images/catalog/angel.webp" alt="Angel sandalye" loading="lazy" width="1190" height="1190"/></div>
+      <div class="about-home-image"><img src="images/cards/angel.webp" alt="Angel sandalye" loading="lazy" width="800" height="960"/></div>
 
     </div>
 
@@ -393,11 +329,25 @@
 
 </main>
 
+<div class="gallery-modal" id="galleryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+<div class="gallery-dialog">
+<button class="gallery-close" type="button" aria-label="Galeriyi kapat">×</button>
+<h2 id="galleryTitle"></h2>
+<div class="gallery-stage">
+<button class="gallery-arrow gallery-prev" type="button" aria-label="Önceki fotoğraf">‹</button>
+<img id="galleryImage" alt=""/>
+<button class="gallery-arrow gallery-next" type="button" aria-label="Sonraki fotoğraf">›</button>
+</div>
+<div class="gallery-thumbs" id="galleryThumbs"></div>
+<div class="gallery-actions"><a class="gallery-detail-link" id="galleryDetailLink" href="urunler.html">Detaya Git <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+
 <footer class="home-footer">
 
   <div class="wrap">
 
-    <div class="footer-brand"><img src="images/image-1.png" alt=""/><span>Flamingo Sandalye</span></div>
+    <div class="footer-brand"><img class="showroom-logo" src="images/showroom/flamingo-white.png" alt="Flamingo Sandalye" width="389" height="116"/></div>
 
     <span>Mekânlara değer katan sandalye tasarımları.</span>
 
@@ -407,9 +357,10 @@
 
 </footer>
 
-<script defer src="js/script.js?v=4"></script>
+<script defer src="js/script.js?v=8"></script>
 
 <script defer src="js/featured-carousel.js?v=2"></script>
+<script type="module" src="js/showroom.js"></script>
 </body>
 
 </html>

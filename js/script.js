@@ -191,6 +191,10 @@ const PRODUCTS = {
   }
 };
 
+function productPhoto(slug) {
+  return `images/cards/${slug}.webp`;
+}
+
 const GALLERY_VIEWS = [
   { key: 'original', label: 'Ana görünüm' },
   { key: 'front', label: 'Önden' },
@@ -205,7 +209,7 @@ function galleryItems(slug) {
   return GALLERY_VIEWS.filter(view => (gallery.views || ['original']).includes(view.key)).map(view => ({
     key: view.key,
     label: view.label,
-    src: view.key === 'original' ? gallery.original : (gallery.images?.[view.key] || `images/gallery/${slug}-${view.key}.webp`)
+    src: view.key === 'original' ? productPhoto(slug) : (gallery.images?.[view.key] || `images/gallery/${slug}-${view.key}.webp`)
   }));
 }
 
@@ -238,6 +242,7 @@ if (galleryModal) {
   const galleryImage = document.getElementById('galleryImage');
   const galleryTitle = document.getElementById('galleryTitle');
   const galleryThumbs = document.getElementById('galleryThumbs');
+  const galleryDetail = document.getElementById('galleryDetailLink');
   let activeGallery = null;
   let activeIndex = 0;
   let lastFocused = null;
@@ -249,6 +254,7 @@ if (galleryModal) {
     const item = items[activeIndex];
     galleryTitle.textContent = `${gallery.title} Fotoğrafları`;
     galleryImage.src = item.src;
+    galleryDetail.href = 'urun-detay.html?model=' + encodeURIComponent(activeGallery);
     galleryImage.alt = `${gallery.title} sandalye — ${item.label}`;
 
     const prevButton = galleryModal.querySelector('.gallery-prev');
@@ -287,7 +293,7 @@ if (galleryModal) {
     renderGallery();
   }
 
-  document.querySelectorAll('.product-open').forEach(button => {
+  document.querySelectorAll('button[data-gallery]').forEach(button => {
     button.addEventListener('click', () => openGallery(button.dataset.gallery, button));
   });
   galleryModal.querySelector('.gallery-close').addEventListener('click', closeGallery);
@@ -363,7 +369,7 @@ if (productDetailPage) {
   document.getElementById('detailBreadcrumb').textContent = product.title;
   document.getElementById('detailDescription').textContent = product.description;
   const image = document.getElementById('detailMainImage');
-  image.src = gallery.original;
+  image.src = productPhoto(slug);
   image.alt = product.title + ' sandalye - katalog';
   const otherModelsTrack = document.getElementById('featuredTrack');
   if (otherModelsTrack) {
@@ -371,7 +377,7 @@ if (productDetailPage) {
       .filter(([modelSlug]) => modelSlug !== slug)
       .map(([modelSlug, model]) => `
         <article class="featured-card">
-          <a class="featured-image" href="urun-detay.html?model=${modelSlug}"><img src="${PRODUCT_GALLERIES[modelSlug].original}" alt="${model.title} sandalye" loading="lazy"/></a>
+          <a class="featured-image" href="urun-detay.html?model=${modelSlug}"><img src="${productPhoto(modelSlug)}" alt="${model.title} sandalye" loading="lazy" width="800" height="960"/></a>
           <div class="featured-copy">
             <div><h3>${model.title}</h3><p>Ahşap gövde · Döşemeli</p></div>
             <a href="urun-detay.html?model=${modelSlug}">Detayları İncele <span aria-hidden="true">→</span></a>
