@@ -357,7 +357,10 @@ if (productDetailPage) {
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = product.description;
   const canonical = 'https://flamingosandalye.com/urun-detay.html?model=' + encodeURIComponent(slug);
-  document.querySelector('link[rel="canonical"]').href = canonical;
+  const canonicalLink = document.createElement('link');
+  canonicalLink.rel = 'canonical';
+  canonicalLink.href = canonical;
+  document.head.append(canonicalLink);
   document.querySelector('meta[property="og:url"]').content = canonical;
   for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
     document.querySelector(selector).content = 'https://flamingosandalye.com/' + gallery.original;
@@ -518,56 +521,4 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   }
-});
-
-// ==========================================
-// V7 — ANA SAYFA ÜRETİM VİDEOSU
-// ==========================================
-document.addEventListener('DOMContentLoaded', () => {
-  const video = document.getElementById('productionVideo');
-  const button = document.getElementById('productionVideoButton');
-  if (!video || !button) return;
-
-  const text = button.querySelector('.video-btn-text');
-  let videoAvailable = true;
-
-  function syncButton() {
-    if (!videoAvailable) {
-      button.dataset.videoState = 'unavailable';
-      button.setAttribute('aria-label', 'Üretim aşamalarını gör');
-      text.textContent = 'Üretim Aşamalarını Gör';
-      return;
-    }
-    button.dataset.videoState = video.paused ? 'paused' : 'playing';
-    button.setAttribute('aria-label', video.paused ? 'Üretim videosunu oynat' : 'Üretim videosunu duraklat');
-    text.textContent = video.paused ? 'Üretim Sürecimizi İzle' : 'Videoyu Duraklat';
-  }
-
-  video.addEventListener('playing', syncButton);
-  video.addEventListener('pause', syncButton);
-  video.addEventListener('error', () => {
-    videoAvailable = false;
-    video.style.display = 'none';
-    syncButton();
-  }, { capture:true, once:true });
-
-  button.addEventListener('click', async () => {
-    if (!videoAvailable) {
-      document.querySelector('.production-process')?.scrollIntoView({ behavior:'smooth', block:'start' });
-      return;
-    }
-    if (video.paused) {
-      try { await video.play(); } catch (_) {}
-    } else {
-      video.pause();
-    }
-    syncButton();
-  });
-
-  // Autoplay engellenirse poster görünür ve butondan başlatılabilir.
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (window.matchMedia('(min-width: 981px)').matches && !prefersReducedMotion.matches && !navigator.connection?.saveData) {
-    video.play().catch(() => syncButton());
-  }
-  syncButton();
 });

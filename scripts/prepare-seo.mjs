@@ -8,8 +8,8 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
 const source = readFileSync(resolve(root, 'js/script.js'), 'utf8');
 const products = JSON.parse(source.match(/const PRODUCTS = (\{[\s\S]*?\n\});/)[1]);
 const copy = {
-  index: ['Ahşap Sandalye Modelleri | Flamingo Sandalye İnegöl', 'Flamingo Sandalye ahşap sandalye modellerini keşfedin. Kafe, restoran ve otel projeleri için ahşap rengi, kumaş seçenekleri ve projeye özel teklif alın.'],
-  urunler: ['Ahşap Sandalye Modelleri ve Ölçüleri | Flamingo', 'Angel, Tesla, Beny, Nova Plus, Lead, Nova, Icon ve Arte ahşap sandalye modellerini inceleyin. Ölçüler ve kumaş seçenekleri için model detaylarına ulaşın.'],
+  index: ['Flamingo Sandalye İnegöl | Ahşap Sandalye Üreticisi', 'Flamingo Sandalye, İnegöl’de ahşap sandalye üretir. Kafe, restoran ve otel için sandalye modellerini, ahşap renklerini ve döşeme seçeneklerini keşfedin.'],
+  urunler: ['Ahşap Sandalye Modelleri ve Ölçüleri | Flamingo Sandalye', 'Verso, Snake, Angel ve diğer ahşap sandalye modellerini karşılaştırın. Ürün detaylarında ölçüleri, ahşap renklerini ve döşeme seçeneklerini inceleyin.'],
   katalog: ['Sandalye Kataloğu | Flamingo Sandalye', 'Flamingo Sandalye PDF kataloğunu inceleyin veya indirin. Ahşap sandalye modellerini karşılaştırın, projenize uygun model için bizimle iletişime geçin.'],
   hakkimizda: ['Hakkımızda | Flamingo Sandalye İnegöl', 'Flamingo Sandalye’nin tasarım, malzeme ve üretim yaklaşımını tanıyın. İnegöl’den yaşam alanlarına uzanan ahşap sandalye modellerimizi keşfedin.'],
   iletisim: ['İletişim ve Proje Teklifi | Flamingo Sandalye', 'Flamingo Sandalye İnegöl showroom adresi, telefon ve WhatsApp bilgileri. Model, adet, ahşap rengi ve kumaş tercihinizi paylaşarak projeniz için teklif alın.']
@@ -27,26 +27,38 @@ for (const page of pages) {
   const url = origin + (page === 'index' ? '/' : '/' + page + '.html');
   const title = html.match(/<title>(.*?)<\/title>/s)[1];
   const description = html.match(/name="description" content="([^"]*)"/)[1];
-  const image = origin + '/images/catalog/angel.webp';
-  const schema = {
-    '@context': 'https://schema.org', '@type': 'FurnitureStore',
-    name: 'Flamingo Sandalye', url: origin + '/', image,
-    telephone: '+90 501 042 16 16',
-    address: { '@type': 'PostalAddress', streetAddress: 'Akhisar, 275. Sokak No: 2', addressLocality: 'İnegöl', addressRegion: 'Bursa', postalCode: '16400', addressCountry: 'TR' },
-    sameAs: ['https://www.instagram.com/flamingosandalye/']
-  };
+  const image = origin + (page === 'index' ? '/images/showroom/verso-showroom-hero.webp' : '/images/catalog/angel.webp');
+  const imageAlt = page === 'index' ? 'Flamingo Sandalye VERSO ahşap sandalye' : 'Flamingo Sandalye Angel ahşap sandalye modeli';
   const tags = [
-    '<link rel="icon" type="image/png" href="/images/flamingo-transparent.png"/>',
-    `<link rel="canonical" href="${url}"/>`,
+    ...[48, 96, 192].map(size => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="/favicon-${size}x${size}.png"/>`),
+    // The shared model template sets its canonical once the model is known.
+    ...(page === 'urun-detay' ? [] : [`<link rel="canonical" href="${url}"/>`]),
     `<meta property="og:url" content="${url}"/>`,
     `<meta property="og:image" content="${image}"/>`,
-    '<meta property="og:image:alt" content="Flamingo Sandalye Angel ahşap sandalye modeli"/>',
+    `<meta property="og:image:alt" content="${imageAlt}"/>`,
     '<meta name="twitter:card" content="summary_large_image"/>',
     `<meta name="twitter:title" content="${escape(title)}"/>`,
     `<meta name="twitter:description" content="${description}"/>`,
-    `<meta name="twitter:image" content="${image}"/>`,
-    `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`
+    `<meta name="twitter:image" content="${image}"/>`
   ];
+  if (page === 'index') {
+    const name = 'Flamingo Sandalye';
+    const organizationId = url + '#organization';
+    const schema = {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'WebSite', '@id': url + '#website', name, alternateName: 'Flamingo Sandalye İnegöl',
+        url, inLanguage: 'tr', publisher: { '@id': organizationId }
+      }, {
+        '@type': 'Organization', '@id': organizationId, name, url,
+        logo: origin + '/favicon-192x192.png',
+        telephone: '+90 501 042 16 16', email: 'flamingosandalye@gmail.com',
+        address: { '@type': 'PostalAddress', streetAddress: 'Akhisar, 275. Sokak No: 2', addressLocality: 'İnegöl', addressRegion: 'Bursa', postalCode: '16400', addressCountry: 'TR' },
+        sameAs: ['https://www.instagram.com/flamingosandalye/']
+      }]
+    };
+    tags.push(`<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<', '\\u003c')}</script>`);
+  }
   html = html.replace('</head>', `<!-- seo:start -->\n${tags.join('\n')}\n<!-- seo:end -->\n</head>`);
   writeFileSync(path, html);
 }

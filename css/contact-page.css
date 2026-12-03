@@ -46,11 +46,15 @@
 .contact-page .form-note:empty { display: none; }
 .contact-page .contact-map-wrap { margin-top:28px; }
 .contact-page .contact-map { height:clamp(280px,38vw,440px); }
+.contact-page .contact-map > iframe {
+  filter: invert(88%) hue-rotate(180deg) sepia(18%) saturate(125%);
+}
 @media (max-width: 940px) {
   .contact-page-layout { grid-template-columns: 1fr; gap: 22px; }
   .contact-information, .contact-form-panel { padding: 28px; }
 }
 @media (max-width: 520px) {
+  .contact-page .map-open { top: 16px; bottom: auto; }
   .contact-page .contact { padding: 40px 0 55px; }
   .contact-page-heading { margin-bottom: 28px; }
   .contact-page-heading h1 { font-size: 2.2rem; }

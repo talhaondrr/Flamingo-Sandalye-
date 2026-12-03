@@ -64,7 +64,7 @@ function run(search, withForm = false) {
   const nodes = Object.fromEntries(['productDetailPage', 'detailTitle', 'detailBreadcrumb', 'detailDescription', 'detailMainImage', 'detailBackHeightLabel', 'detailBackHeight', 'detailDepthLabel', 'detailDepth', 'detailSeatHeight', 'detailTotalHeight', 'detailSeatWidth', 'detailFabricMeters', 'detailWhatsApp', 'featuredTrack'].map(id => [id, element()]));
   const wrap = element();
   nodes.productDetailPage.querySelector = () => wrap;
-  const metas = Object.fromEntries(['description', 'og:title', 'og:description', 'canonical', 'og:url', 'og:image', 'og:image:alt', 'twitter:image', 'twitter:title', 'twitter:description'].map(key => [key, element()]));
+  const metas = Object.fromEntries(['description', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:alt', 'twitter:image', 'twitter:title', 'twitter:description'].map(key => [key, element()]));
   const callbacks = [];
   const opened = [];
   const head = element();
@@ -93,6 +93,7 @@ const galleries = vm.runInContext('PRODUCT_GALLERIES', baseline.context);
 check(Object.keys(products).length === 13, 'Product count changed');
 for (const [slug, product] of Object.entries(products)) {
   const result = run('?model=' + slug);
+  check(result.head.children.some(node => node.rel === 'canonical' && node.href === 'https://flamingosandalye.com/urun-detay.html?model=' + slug), 'Model canonical: ' + slug);
   check(result.nodes.detailTitle.textContent === product.title, `${slug}: title`);
   check(result.nodes.detailMainImage.src === `images/cards/${slug}.webp`, `${slug}: image mapping`);
   check(result.metas.description.content === product.description, `${slug}: SEO description`);

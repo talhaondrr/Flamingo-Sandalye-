@@ -1,8 +1,6 @@
 import sharp from 'sharp';
-import ffmpeg from 'ffmpeg-static';
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { execFileSync } from 'node:child_process';
 
 const root = resolve(import.meta.dirname, '..');
 mkdirSync(resolve(root, 'tmp/media-originals'), { recursive: true });
@@ -20,9 +18,4 @@ for (const file of files) {
   writeFileSync(path, output);
   saved += input.length - output.length;
 }
-const video = resolve(root, 'media/flamingo-sandalye-video.mp4');
-const output = resolve(root, 'media/flamingo-sandalye-web.mp4');
-// Preserve the original resolution and video quality; only remove audio and
-// move MP4 metadata to the front for progressive web playback.
-execFileSync(ffmpeg, ['-y', '-i', video, '-map', '0:v:0', '-an', '-c:v', 'copy', '-movflags', '+faststart', output], { stdio: 'pipe' });
-console.log(JSON.stringify({ imageBytesSaved: saved, originalVideo: statSync(video).size, webVideo: statSync(output).size }));
+console.log(JSON.stringify({ imageBytesSaved: saved }));

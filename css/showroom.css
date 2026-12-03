@@ -494,7 +494,7 @@ body.showroom-theme::before, body.showroom-theme::after {
   letter-spacing: -.045em;
 }
 
-.showroom-interior :is(.card h3, .about-story h2, .about-purpose h2, .about-contact h2,
+.showroom-interior :is(.card h2, .about-story h2, .about-purpose h2, .about-contact h2,
   .contact-panel-heading h2, .catalog-viewer-toolbar h2) {
   font-family: var(--showroom-serif);
 }
@@ -544,7 +544,7 @@ body.showroom-theme::before, body.showroom-theme::after {
   background: var(--showroom-walnut);
 }
 
-.showroom-interior .card--photo h3 {
+.showroom-interior .card--photo h2 {
   font-size: 1.45rem;
   font-weight: 400;
 }
@@ -673,28 +673,6 @@ body.showroom-theme::before, body.showroom-theme::after {
     --reveal-duration: 620ms;
     --reveal-offset: 8px;
   }
-}
-
-.about-production {
-  max-width: 720px;
-  margin: 26px 0 42px;
-}
-
-.about-production summary {
-  width: fit-content;
-  padding-block: 10px;
-  color: var(--showroom-gold);
-  cursor: pointer;
-}
-
-.about-production video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin-top: 12px;
-  border: 1px solid var(--showroom-line);
-  border-radius: 10px;
-  background: var(--showroom-dark);
 }
 
 /* The products share the showroom floor. The light follows hover or keyboard focus. */
